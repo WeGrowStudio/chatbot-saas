@@ -1,4 +1,10 @@
-import streamlit as st
+try:
+    import streamlit as st  # type: ignore[import]
+except ModuleNotFoundError as exc:
+    raise ModuleNotFoundError(
+        "The 'streamlit' package is required. Install it with 'pip install streamlit'."
+    ) from exc
+
 from openai import OpenAI
 import os
 from dotenv import load_dotenv
