@@ -6,6 +6,18 @@ from dotenv import load_dotenv
 # Load environment variables
 load_dotenv()
 
+# SEO and Page Config
+st.set_page_config(
+    page_title="WeGrow Studio | AI Business Chatbot",
+    page_icon="🤖",  # You can use an emoji or a URL to your logo
+    layout="centered",
+    menu_items={
+        'Get Help': 'https://yourwebsite.com/help',
+        'Report a bug': "https://yourwebsite.com/bug",
+        'About': "Welcome to WeGrow Studio's AI Chatbot!"
+    }
+)
+
 # Point the OpenAI client to Groq's free servers
 client = OpenAI(
     api_key=os.getenv("GROQ_API_KEY"),
