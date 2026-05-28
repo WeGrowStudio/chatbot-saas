@@ -1,0 +1,44 @@
+import streamlit as st
+from openai import OpenAI
+import os
+from dotenv import load_dotenv
+
+# This physically loads the hidden .env file into memory
+load_dotenv() 
+
+# Now os.getenv will successfully find your key
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+st.title("Business Chatbot")
+
+# FAQ section
+faq_options = {
+    "restaurant": ["Menu?", "Timings?", "Booking table?"],
+    "clinic": ["Doctor availability?", "Fees?", "Book appointment?"],
+    "shop": ["Product availability?", "Store hours?", "Order status?"]
+}
+
+business_type = st.selectbox("Choose business type:", list(faq_options.keys()))
+question = st.text_input("Ask me anything:")
+
+if question:
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[{"role": "user", "content": question}]
+    )
+    st.write(response.choices[0].message.content)
+
+# Lead capture form
+st.subheader("Leave your details")
+name = st.text_input("Name")
+phone = st.text_input("Phone")
+email = st.text_input("Email")
+if st.button("Submit"):
+    st.success(f"Lead captured: {name}, {phone}, {email}")
+
+# Booking form
+st.subheader("Book an appointment/table")
+date = st.date_input("Select date")
+time = st.time_input("Select time")
+if st.button("Book"):
+    st.success(f"Booking confirmed for {date} at {time}")
