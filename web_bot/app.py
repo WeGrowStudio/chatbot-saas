@@ -3,11 +3,14 @@ from openai import OpenAI
 import os
 from dotenv import load_dotenv
 
-# This physically loads the hidden .env file into memory
-load_dotenv() 
+# Load environment variables
+load_dotenv()
 
-# Now os.getenv will successfully find your key
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+# Point the OpenAI client to Groq's free servers
+client = OpenAI(
+    api_key=os.getenv("GROQ_API_KEY"),
+    base_url="https://api.groq.com/openai/v1"
+)
 
 st.title("Business Chatbot")
 
@@ -23,7 +26,7 @@ question = st.text_input("Ask me anything:")
 
 if question:
     response = client.chat.completions.create(
-        model="gpt-4o-mini",
+        model="llama3-8b-8192",  # Using Meta's free LLaMA 3 model
         messages=[{"role": "user", "content": question}]
     )
     st.write(response.choices[0].message.content)
