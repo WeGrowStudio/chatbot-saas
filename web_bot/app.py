@@ -26,7 +26,7 @@ question = st.text_input("Ask me anything:")
 
 if question:
     response = client.chat.completions.create(
-        model="llama3-8b-8192",  # Using Meta's free LLaMA 3 model
+        model="llama-3.1-8b-instant",  # Updated to Groq's active LLaMA 3.1 model
         messages=[{"role": "user", "content": question}]
     )
     st.write(response.choices[0].message.content)
